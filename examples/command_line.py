@@ -21,6 +21,7 @@
 This example can be used to pipe a file with commands to a GPIB device.
 Usage: cat commands.txt | ./command_line.py
 """
+
 import sys
 
 from ug_gpib import UGPlusGpib

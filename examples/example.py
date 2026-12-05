@@ -42,7 +42,7 @@ if __name__ == "__main__":
     # List connected devices
     try:
         gpib_controller.write(9, b"*IDN?\n")
-        print(f"ID: {gpib_controller.read(9).decode()}")  # type:ignore
+        print(f"ID: {gpib_controller.read(9).decode()}")  # type: ignore
 
     finally:
         gpib_controller.reset()
