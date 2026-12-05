@@ -3,7 +3,7 @@ Helper functions supporting the UGPlusGpib library.
 """
 
 import errno
-from typing import Generator
+from collections.abc import Iterator
 
 import usb.core
 from usb.core import USBError
@@ -36,7 +36,7 @@ def _device_matcher(device: usb.core.Device) -> bool:
     return False
 
 
-def get_usb_devices(vendor_id: int = 0x04D8, product_id: int = 0x000C) -> Generator[usb.core.Device, None, None]:
+def get_usb_devices(vendor_id: int = 0x04D8, product_id: int = 0x000C) -> Iterator[usb.core.Device]:
     """
     Search for USB devices, that match the vendor id and product id. The default vendor_id is Microchip, which is used
     by at least some devices.
@@ -51,12 +51,13 @@ def get_usb_devices(vendor_id: int = 0x04D8, product_id: int = 0x000C) -> Genera
     usb.Device
         Returns a generator of the devices found
     """
-    return usb.core.find(
+    devices: Iterator[usb.core.Device] = usb.core.find(
         idVendor=vendor_id,
         idProduct=product_id,
         custom_match=_device_matcher,
         find_all=True,
     )
+    return devices
 
 
 def get_usb_endpoints(device: usb.core.Device) -> tuple[usb.core.Endpoint, usb.core.Endpoint]:
