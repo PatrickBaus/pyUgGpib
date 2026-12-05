@@ -45,3 +45,5 @@ repos:
     rev: ad26ebfa797fcb9b8f83275937c1c1d6e126719c  # frozen: v2.4.1
     hooks:
     -   id: mypy
+        # Strict mode checks the tests, so mypy needs the type hints of pytest. pyusb has none.
+        additional_dependencies: [pytest]
