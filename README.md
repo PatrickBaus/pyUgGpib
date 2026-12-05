@@ -1,4 +1,6 @@
-[![pylint](../../actions/workflows/pylint.yml/badge.svg)](../../actions/workflows/pylint.yml)
+[![pylint](https://github.com/PatrickBaus/pyUgGpib/actions/workflows/pylint.yml/badge.svg)](https://github.com/PatrickBaus/pyUgGpib/actions/workflows/pylint.yml)
+[![tests](https://github.com/PatrickBaus/pyUgGpib/actions/workflows/tests.yml/badge.svg)](https://github.com/PatrickBaus/pyUgGpib/actions/workflows/tests.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/PatrickBaus/pyUgGpib/python-coverage-comment-action-data/endpoint.json)](https://github.com/PatrickBaus/pyUgGpib/tree/python-coverage-comment-action-data)
 [![PyPI](https://img.shields.io/pypi/v/ug-gpib)](https://pypi.org/project/ug-gpib/)
 ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/ug-gpib)
 ![PyPI - Status](https://img.shields.io/pypi/status/ug-gpib)
