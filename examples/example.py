@@ -18,7 +18,7 @@
 #
 # ##### END GPL LICENSE BLOCK #####
 """
-This is a basic example showing how to
+This is a basic example showing how to query the adapter and a GPIB device.
 """
 
 import logging
@@ -37,12 +37,15 @@ if __name__ == "__main__":
     # Firmware / Device Information
     model, series = gpib_controller.get_series_number()
     print(f"Model Number {model}, Series number: {series}")
-    print("Firmware version: {}.{}".format(*gpib_controller.version()))  # pylint: disable=consider-using-f-string
+    major, minor = gpib_controller.version()
+    print(f"Firmware version: {major}.{minor}")
 
     # List connected devices
     try:
         gpib_controller.write(9, b"*IDN?\n")
-        print(f"ID: {gpib_controller.read(9).decode()}")  # type: ignore
+        idn = gpib_controller.read(9)
+        if idn is not None:
+            print(f"ID: {idn.decode()}")
 
     finally:
         gpib_controller.reset()

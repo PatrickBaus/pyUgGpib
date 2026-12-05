@@ -2,13 +2,10 @@
 A pure Python module for the LQ Electronics Corp UGPlus USB to GPIB Controller using pyUSB.
 """
 
-from __future__ import annotations
-
 import errno
 import logging
 import time
 from enum import IntEnum
-from typing import cast
 
 from usb.core import Endpoint, USBError
 
@@ -41,7 +38,8 @@ class UGPlusGpib:
             The timeout for running commands in seconds
         """
         self.__timeout = timeout * 1000 if timeout is not None else None
-        self.__firmware_version = None
+        self.__firmware_version: tuple[int, int] | None = None
+        self.__usb_read_buf = bytearray()
         self.__logger = logging.getLogger(__name__)
         # Search for the right GPIB device
         # This is a pain in the b***, because the USB iSerialNumber is always 0x00
@@ -274,10 +272,8 @@ class UGPlusGpib:
         byte_data = self._device_query(UgPlusCommands.GET_FIRMWARE_VERSION)
         if byte_data is None:
             raise ValueError("No reply received from GPIB adapter.")
-        result = tuple(byte_data)
-        assert len(result) == 2
-        result = cast(tuple[int, int], result)
-        return result
+        major, minor = byte_data
+        return major, minor
 
     def get_gpib_devices(self) -> tuple[int, ...]:
         """
@@ -303,7 +299,7 @@ class UGPlusGpib:
             devices = devices[:-1]
         return tuple(devices)
 
-    def reset(self):
+    def reset(self) -> None:
         """Reset the controller."""
         self.__logger.info("Resetting GPIB adapter.")
         self.__device_write(UgPlusCommands.RESET)
@@ -338,8 +334,8 @@ class UGPlusGpib:
             the answer.
         Returns
         -------
-        bytearray
-
+        bytes or None
+            The data read from the device or None, if the read timed out or the adapter returned garbage.
         """
         # Prepare read request command
         payload = bytes([pad, 0x0F])
